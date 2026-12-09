@@ -1,6 +1,6 @@
-import { SectionItem } from '../../components/section/section';
+import { SectionItem } from './model';
 
-export const educationItem: SectionItem = {
+export const educationItems: SectionItem[] = [{
     title: 'Engineering Degree in Computer Science, Big Data Specialization',
     location: 'ISEN Lille',
     date: '2019 - 2023',
@@ -18,13 +18,13 @@ export const educationItem: SectionItem = {
       'Metaheuristics',
     ],
     details: ``,
-  };
+  }];
 
-  export const certificationItem: SectionItem = {
+  export const certificationItems: SectionItem[] = [{
     title: 'B2 First - Score 164',
     location: 'Cambridge English',
     date: 'Jun 2021',
     description: '',
     tags: [],
     details: ``,
-  };
+  }];

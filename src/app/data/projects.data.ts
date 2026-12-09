@@ -1,4 +1,4 @@
-import { SectionItem } from '../../components/section/section';
+import { SectionItem } from './model';
 
 
 const emptySectionItem: SectionItem = {
@@ -14,7 +14,7 @@ const emptySectionItem: SectionItem = {
 ## Source code :
 `,
 }
-export const personnalProjects: SectionItem[] = [{
+export const personnalProjectsItems: SectionItem[] = [{
     title: 'Homelab',
     location: '',
     date: 'Feb 2025 - Present',
@@ -127,8 +127,8 @@ SvelteKit, TailwindCSS, TypeScript, Vite
 - [GitHub Repository](https://github.com/LeoAda/DailyMood)
 `,
 }];
-export const workProjects: SectionItem[] = [];
-export const schoolProjects: SectionItem[] = [ {
+export const workProjectsItems: SectionItem[] = [];
+export const schoolProjectsItems: SectionItem[] = [ {
     title: 'ML FDA cancer classification',
     location: 'Junia Isen, Lille',
     date: '2022 - 2023',

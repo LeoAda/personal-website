@@ -1,6 +1,6 @@
-import { SectionItem } from '../../components/section/section';
+import { SectionItem } from './model';
 
-export const experiences: SectionItem[] = [
+export const experienceItems: SectionItem[] = [
     {
         title: 'Data/AI Engineer',
         location: 'Maxxing, Lille',
