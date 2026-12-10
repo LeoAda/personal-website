@@ -1,229 +1,221 @@
-import { SectionItem } from './model';
+import { Project } from './model';
 
-
-const emptySectionItem: SectionItem = {
-    title: '',
-    location: '',
-    date: '',
-    description: '',
-    tags: [],
-    details: `
-## Description :
-## Skills developed:
-## Technologies used :
-## Source code :
-`,
-}
-export const personnalProjectsItems: SectionItem[] = [{
+export const projects = [
+  // Personal projects
+  {
+    slug: 'homelab',
     title: 'Homelab',
-    location: '',
-    date: 'Feb 2025 - Present',
-    description: 'Personal homelab setup',
-    tags: [],
-    details: `
-## Description :
-Using 2 refurbished Lenovo tiny m90q and a Belink ME mini as nas, I made and maintain a homelab for personal use.
-It is used for hosting tools, personal projects, and media server.
-Having bare metal allows me to learn a lot about hardware, networking and allows me to test very different setups.
-At first I used Proxmox to host Home Assistant, and it was how I got started with homelabs.
-The infrastructure evolved to a kubernetes kluster using k3s.
-I switch over Talos on proxmox for now while I learn more about NixOS.
-I use :
-- traefik as ingress controller
-- longhorn for storage
-- metallb for load balancing
-- fluxcd for gitops in addition to forgejo.
-- prometheus and grafana for monitoring
-
-## Skills developed:
-- Kubernetes cluster administration and troubleshooting
-- Infrastructure as Code (IaC) and GitOps practices
-- Networking fundamentals (DNS, reverse proxy, load balancing)
-- Linux system administration
-- Monitoring and observability with Prometheus/Grafana
-- Virtualization
-
-## Technologies used :
-![Kubernetes](assets/badges/kubernetes.svg) ![Traefik](assets/badges/traefik.svg) ![NixOS](assets/badges/nixos.svg) ![Docker](assets/badges/docker.svg) ![Home Assistant](assets/badges/home_assistant.svg) ![Ubuntu](assets/badges/ubuntu.svg) ![Proxmox](assets/badges/proxmox.svg) ![forgejo](assets/badges/forgejo.svg) ![Grafana](assets/badges/grafana.svg) ![Prometheus](assets/badges/prometheus.svg)
-
-## Source code :
-Not yet available for clean up and security reasons.
-`},{
+    category: 'personal',
+    period: { start: '2025-02', end: 'present' },
+    summary: 'Personal homelab setup',
+    description: [
+      'Using 2 refurbished Lenovo tiny m90q and a Belink ME mini as nas, I made and maintain a homelab for personal use. It is used for hosting tools, personal projects, and media server. Having bare metal allows me to learn a lot about hardware, networking and allows me to test very different setups.',
+      'At first I used Proxmox to host Home Assistant, and it was how I got started with homelabs. The infrastructure evolved to a kubernetes kluster using k3s. I switch over Talos on proxmox for now while I learn more about NixOS.',
+      'I use:',
+      [
+        'traefik as ingress controller',
+        'longhorn for storage',
+        'metallb for load balancing',
+        'fluxcd for gitops in addition to forgejo',
+        'prometheus and grafana for monitoring',
+      ],
+    ],
+    skills: [
+      'Kubernetes cluster administration and troubleshooting',
+      'Infrastructure as Code (IaC) and GitOps practices',
+      'Networking fundamentals (DNS, reverse proxy, load balancing)',
+      'Linux system administration',
+      'Monitoring and observability with Prometheus/Grafana',
+      'Virtualization',
+    ],
+    technologies: [
+      { name: 'Kubernetes', badge: 'kubernetes' },
+      { name: 'Traefik', badge: 'traefik' },
+      { name: 'NixOS', badge: 'nixos' },
+      { name: 'Docker', badge: 'docker' },
+      { name: 'Home Assistant', badge: 'home_assistant' },
+      { name: 'Ubuntu', badge: 'ubuntu' },
+      { name: 'Proxmox', badge: 'proxmox' },
+      { name: 'Forgejo', badge: 'forgejo' },
+      { name: 'Grafana', badge: 'grafana' },
+      { name: 'Prometheus', badge: 'prometheus' },
+    ],
+    links: [],
+    sourceNote: 'Not yet available for clean up and security reasons.',
+  },
+  {
+    slug: 'colocatron',
     title: 'Colocatron',
-    location: '',
-    date: 'Mai 2024',
-    description: 'Api to manage flatshare',
-    tags: [],
-    details: `
-## Description :
-A flask api and web pages to manage flatshare tasks, expenses and shopping list.
-I made this project to learn flask and practice web development.
-
-## Skills developed:
-- Flask web development
-
-## Technologies used :
-![Python](assets/badges/python.svg), Flask, SQLite, SQLAlchemy, HTML
-
-## Source code :
-- [GitHub Repository](https://github.com/LeoAda/colocatron)
-`,
-},{
+    category: 'personal',
+    period: { start: '2024-05' },
+    summary: 'Api to manage flatshare',
+    description: [
+      'A flask api and web pages to manage flatshare tasks, expenses and shopping list. I made this project to learn flask and practice web development.',
+    ],
+    skills: ['Flask web development'],
+    technologies: [
+      { name: 'Python', badge: 'python' },
+      { name: 'Flask' },
+      { name: 'SQLite' },
+      { name: 'SQLAlchemy' },
+      { name: 'HTML' },
+    ],
+    links: [{ label: 'GitHub Repository', url: 'https://github.com/LeoAda/colocatron' }],
+  },
+  {
+    slug: 'depth-dropper',
     title: 'DepthDropper',
-    location: '',
-    date: 'Mar 2024',
-    description: 'Web app to estimate depth based on sound delay',
-    tags: [],
-    details: `
-## Description :
-A web apps to estimate depth of a hole based on sound delay, a simple helper for a family member.
-
-## Skills developed :
-- Understanding a problem and finding a simple solution
-- Web development with Angular
-
-## Technologies used :
-![Angular](assets/badges/angular.svg), TypeScript
-
-## Source code :
-- [GitHub Repository](https://github.com/LeoAda/DepthDropper)
-`,
-},{
-    title: 'Weather hybrid work',
-    location: '',
-    date: 'Nov 2022 - Dec 2022',
-    description: 'CLI in golang to get weather forecast for hybrid work planning',
-    tags: [],
-    details: `
-## Description :
-A small cli connecting using Open Meteo forecast API to get weather forecast for hybrid work planning. It gives a recommendation to work from home or office based on weather conditions (rain, temperature, wind).
-I made this project to try golang.
-
-## Skills developed:
-- Golang programming
-- Consuming REST APIs
-- CLI application development
-
-## Technologies used :
-![Golang](assets/badges/go.svg), Open Meteo API
-
-## Source code :
-- [GitHub Repository](https://github.com/LeoAda/weather-hybrid-work)
-`
-},{
+    category: 'personal',
+    period: { start: '2024-03' },
+    summary: 'Web app to estimate depth based on sound delay',
+    description: [
+      'A web apps to estimate depth of a hole based on sound delay, a simple helper for a family member.',
+    ],
+    skills: [
+      'Understanding a problem and finding a simple solution',
+      'Web development with Angular',
+    ],
+    technologies: [{ name: 'Angular', badge: 'angular' }, { name: 'TypeScript' }],
+    links: [{ label: 'GitHub Repository', url: 'https://github.com/LeoAda/DepthDropper' }],
+  },
+  {
+    slug: 'daily-mood',
     title: 'Daily mood',
-    location: '',
-    date: 'Jan 2024',
-    description: 'Mood tracking app',
-    tags: [],
-    details: `
-## Description :
-A simple mood tracking app made with SvelteKit and TailwindCSS.
-It allows to track daily mood with a simple interface and view mood over time with a grid. I made this project to learn SvelteKit.
+    category: 'personal',
+    period: { start: '2024-01' },
+    summary: 'Mood tracking app',
+    description: [
+      'A simple mood tracking app made with SvelteKit and TailwindCSS. It allows to track daily mood with a simple interface and view mood over time with a grid. I made this project to learn SvelteKit.',
+    ],
+    skills: [],
+    technologies: [
+      { name: 'SvelteKit' },
+      { name: 'TailwindCSS' },
+      { name: 'TypeScript' },
+      { name: 'Vite' },
+    ],
+    links: [{ label: 'GitHub Repository', url: 'https://github.com/LeoAda/DailyMood' }],
+  },
+  {
+    slug: 'weather-hybrid-work',
+    title: 'Weather hybrid work',
+    category: 'personal',
+    period: { start: '2022-11', end: '2022-12' },
+    summary: 'CLI in golang to get weather forecast for hybrid work planning',
+    description: [
+      'A small cli connecting using Open Meteo forecast API to get weather forecast for hybrid work planning. It gives a recommendation to work from home or office based on weather conditions (rain, temperature, wind).',
+      'I made this project to try golang.',
+    ],
+    skills: ['Golang programming', 'Consuming REST APIs', 'CLI application development'],
+    technologies: [{ name: 'Go', badge: 'go' }, { name: 'Open Meteo API' }],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/LeoAda/weather-hybrid-work' },
+    ],
+  },
 
-## Technologies used :
-SvelteKit, TailwindCSS, TypeScript, Vite
-## Source code :
-- [GitHub Repository](https://github.com/LeoAda/DailyMood)
-`,
-}];
-export const workProjectsItems: SectionItem[] = [];
-export const schoolProjectsItems: SectionItem[] = [ {
+  // School projects
+  {
+    slug: 'ml-fda-cancer-classification',
     title: 'ML FDA cancer classification',
-    location: 'Junia Isen, Lille',
-    date: '2022 - 2023',
-    description: 'ML model to classify cancer types with FdA',
-    tags: [],
-    details: `
-## Description :
-In the context of a research project about cancer detection using mems and functional data analysis (FdA), 
-we had chance to help develop a machine learning model to classify different types of cancer based on FdA-processed data.
-The project involved data preprocessing, feature extraction using FdA techniques, and training various machine learning algorithms to achieve accurate classification.
-
-## Skills developed:
-- Functional Data Analysis (FdA)
-- Machine learning model development, evaluation, and hyperparameter tuning
-- Real-world data
-
-## Technologies used :
-Python, Scikit-learn, Pandas, NumPy, Matplotlib
-
-## Source code :
-- [GitHub Repository](https://github.com/LeoAda/ML-FDA-cancer-M1-project)
-`,
-},{
+    category: 'school',
+    organization: 'Junia Isen, Lille',
+    period: { start: '2022', end: '2023' },
+    summary: 'ML model to classify cancer types with FdA',
+    description: [
+      'In the context of a research project about cancer detection using mems and functional data analysis (FdA), we had chance to help develop a machine learning model to classify different types of cancer based on FdA-processed data.',
+      'The project involved data preprocessing, feature extraction using FdA techniques, and training various machine learning algorithms to achieve accurate classification.',
+    ],
+    skills: [
+      'Functional Data Analysis (FdA)',
+      'Machine learning model development, evaluation, and hyperparameter tuning',
+      'Real-world data',
+    ],
+    technologies: [
+      { name: 'Python', badge: 'python' },
+      { name: 'Scikit-learn', badge: 'scikit-learn' },
+      { name: 'Pandas', badge: 'pandas' },
+      { name: 'NumPy' },
+      { name: 'Matplotlib', badge: 'matplotlib' },
+    ],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/LeoAda/ML-FDA-cancer-M1-project' },
+    ],
+  },
+  {
+    slug: 'junia-pocket',
     title: 'JuniaPocket',
-    location: 'Junia Isen, Lille',
-    date: 'Jun 2021 - Oct 2021',
-    description: 'Planning, grades and room booking web app',
-    tags: [],
-    details: `
-## Description :
-JuniaPocket is a web app developed by a team of 5 students during our 3rd year at Junia. It aims to facilitate the daily life of Junia students by providing them with easy access to their schedule, grades, and room booking functionalities.
-I was responsible of the connection between the frontend and backend in addition to participating in the development of the backend using NodeJS and Express.
-
-## Skills developed:
-- Full-stack web development with NodeJS and NextJS
-- RESTful API design and implementation
-- Database design with MongoDB
-- Team collaboration and project management
-- Frontend-backend integration
-
-## Technologies used :
-![NodeJS](assets/badges/node.svg) ![MongoDB](assets/badges/mongodb.svg) ![NextJS](assets/badges/nextjs.svg)
-
-## Source code :
-- [Notification Module](https://github.com/LeoAda/notif-juniapocket)
-- [Backend not available here]
-- [Frontend not available here]
-`,
-},{
+    category: 'school',
+    organization: 'Junia Isen, Lille',
+    period: { start: '2021-06', end: '2021-10' },
+    summary: 'Planning, grades and room booking web app',
+    description: [
+      'JuniaPocket is a web app developed by a team of 5 students during our 3rd year at Junia. It aims to facilitate the daily life of Junia students by providing them with easy access to their schedule, grades, and room booking functionalities.',
+      'I was responsible of the connection between the frontend and backend in addition to participating in the development of the backend using NodeJS and Express.',
+    ],
+    skills: [
+      'Full-stack web development with NodeJS and NextJS',
+      'RESTful API design and implementation',
+      'Database design with MongoDB',
+      'Team collaboration and project management',
+      'Frontend-backend integration',
+    ],
+    technologies: [
+      { name: 'NodeJS', badge: 'node' },
+      { name: 'MongoDB', badge: 'mongodb' },
+      { name: 'NextJS', badge: 'nextjs' },
+    ],
+    links: [{ label: 'Notification Module', url: 'https://github.com/LeoAda/notif-juniapocket' }],
+    sourceNote: 'Backend and frontend are not available here.',
+  },
+  {
+    slug: 'rf-gyroscope-guitar',
     title: 'RF gyroscope guitare',
-    location: 'Junia Isen, Lille',
-    date: 'May 2021',
-    description: 'Guitare effects controller using gyroscope',
-    tags: [],
-    details: `
-## Description :
-A radio frequency gyroscope for guitar to create effects based on motion. It's based on an arduino nRF24L01 radio module with a gyroscope and accelerometer.
-This is sent to a receiver connected to the a computer that applies effects like a looper and shifter on Pure Data.
-It use a 3D printed mount to attach to the guitar headstock.
-
-## Skills developed:
-- Embedded systems programming with Arduino
-- Radio frequency communication using nRF24L01 modules
-- Sensor integration (gyroscope and accelerometer)
-- Audio processing with Pure Data
-
-## Technologies used :
-Soliworks, Arduino, Pure Data
-
-## Source code :
-- [GitHub Repository](https://github.com/LeoAda/RF_gyroscope_guitare)
-`},
-{
+    category: 'school',
+    organization: 'Junia Isen, Lille',
+    period: { start: '2021-05' },
+    summary: 'Guitare effects controller using gyroscope',
+    description: [
+      "A radio frequency gyroscope for guitar to create effects based on motion. It's based on an arduino nRF24L01 radio module with a gyroscope and accelerometer.",
+      'This is sent to a receiver connected to the a computer that applies effects like a looper and shifter on Pure Data. It use a 3D printed mount to attach to the guitar headstock.',
+    ],
+    skills: [
+      'Embedded systems programming with Arduino',
+      'Radio frequency communication using nRF24L01 modules',
+      'Sensor integration (gyroscope and accelerometer)',
+      'Audio processing with Pure Data',
+    ],
+    technologies: [{ name: 'Soliworks' }, { name: 'Arduino' }, { name: 'Pure Data' }],
+    links: [
+      { label: 'GitHub Repository', url: 'https://github.com/LeoAda/RF_gyroscope_guitare' },
+    ],
+  },
+  {
+    slug: 'simon-says-pic18',
     title: 'Simon Say PIC18',
-    location: 'Junia Isen, Lille',
-    date: 'Apr 2021',
-    description: 'Embedded Simon game on PIC18 microcontroller',
-    tags: [],
-    details: `
-## Description :
-In the context of a digital electronics course, we recreated the classic "Simon" memory game.
-The project involved soldering both SMD and through-hole components onto a pre-made PCB, then programming the PIC18F25K40 microcontroller in assembly language to implement the game logic.
-
-The game challenges players to memorize and reproduce increasingly long sequences of lights and sounds, testing their memory skills.
-
-## Skills developed:
-- PCB assembly and SMD/through-hole soldering techniques
-- Assembly language programming for PIC microcontrollers
-- Hardware debugging and testing
-- Understanding of digital electronics fundamentals
-
-## Technologies used:
-Assembly language, PIC18F25K40 microcontroller, SMD and through-hole components
-
-## Source code:
-- [GitHub Repository](https://github.com/LeoAda/Simon_PIC18_course_project)
-`,
-}];
+    category: 'school',
+    organization: 'Junia Isen, Lille',
+    period: { start: '2021-04' },
+    summary: 'Embedded Simon game on PIC18 microcontroller',
+    description: [
+      'In the context of a digital electronics course, we recreated the classic "Simon" memory game. The project involved soldering both SMD and through-hole components onto a pre-made PCB, then programming the PIC18F25K40 microcontroller in assembly language to implement the game logic.',
+      'The game challenges players to memorize and reproduce increasingly long sequences of lights and sounds, testing their memory skills.',
+    ],
+    skills: [
+      'PCB assembly and SMD/through-hole soldering techniques',
+      'Assembly language programming for PIC microcontrollers',
+      'Hardware debugging and testing',
+      'Understanding of digital electronics fundamentals',
+    ],
+    technologies: [
+      { name: 'Assembly language' },
+      { name: 'PIC18F25K40 microcontroller' },
+      { name: 'SMD and through-hole components' },
+    ],
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/LeoAda/Simon_PIC18_course_project',
+      },
+    ],
+  },
+] as const satisfies readonly Project[];

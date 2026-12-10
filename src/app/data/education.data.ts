@@ -1,11 +1,12 @@
-import { SectionItem } from './model';
+import { Certification, Education } from './model';
 
-export const educationItems: SectionItem[] = [{
-    title: 'Engineering Degree in Computer Science, Big Data Specialization',
-    location: 'ISEN Lille',
-    date: '2019 - 2023',
+export const education = [
+  {
+    degree: 'Engineering Degree in Computer Science, Big Data Specialization',
+    school: 'ISEN Lille',
+    period: { start: '2019', end: '2023' },
     description: 'Graduate School of Engineering in High Technologies and Digital',
-    tags: [
+    courses: [
       'Innovation Management',
       'Databases',
       'Statistics',
@@ -17,14 +18,13 @@ export const educationItems: SectionItem[] = [{
       'Signal Analysis',
       'Metaheuristics',
     ],
-    details: ``,
-  }];
+  },
+] as const satisfies readonly Education[];
 
-  export const certificationItems: SectionItem[] = [{
+export const certifications = [
+  {
     title: 'B2 First - Score 164',
-    location: 'Cambridge English',
-    date: 'Jun 2021',
-    description: '',
-    tags: [],
-    details: ``,
-  }];
+    issuer: 'Cambridge English',
+    date: '2021-06',
+  },
+] as const satisfies readonly Certification[];
